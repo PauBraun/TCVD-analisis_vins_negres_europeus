@@ -1,0 +1,157 @@
+======================================================================
+INFORME D'ANÀLISI - PRÀCTICA 2
+Generat: 2026-05-26 07:03:13
+======================================================================
+
+MODELS SUPERVISATS
+----------------------------------------------------------------------
+
+Regressió Lineal:
+  MAE: 8.0775
+  RMSE: 10.1709
+  R2: 0.3723
+  R2_CV_mean: 0.3192
+  R2_CV_std: 0.1198
+
+Random Forest:
+  MAE: 7.0800
+  RMSE: 9.2232
+  R2: 0.4838
+  R2_CV_mean: 0.3365
+  R2_CV_std: 0.1467
+
+XGBoost:
+  MAE: 7.0978
+  RMSE: 9.3464
+  R2: 0.4699
+  R2_CV_mean: 0.3827
+  R2_CV_std: 0.1124
+
+IMPORTÀNCIA DE VARIABLES — RANDOM FOREST (Top 15)
+----------------------------------------------------------------------
+                                feature  importance
+                         average_rating    0.225309
+                            num_ratings    0.215751
+                          country_Spain    0.127956
+                                vintage    0.106386
+                        alcohol_content    0.076807
+    wine_style_Southern Italy Primitivo    0.059162
+          wine_style_Southern Italy Red    0.031456
+              wine_style_Italian Barolo    0.016477
+         wine_style_Spanish Priorat Red    0.008890
+wine_style_Spanish Ribera Del Duero Red    0.007438
+           wine_style_Spanish Rioja Red    0.007388
+                wine_style_Burgundy Red    0.007172
+          wine_style_Northern Italy Red    0.006790
+      wine_style_Bordeaux Saint-Émilion    0.006088
+          wine_style_Italian Barbaresco    0.005979
+
+IMPORTÀNCIA DE VARIABLES — XGBOOST (Top 15)
+----------------------------------------------------------------------
+                                          feature  importance
+                                    country_Spain    0.163822
+              wine_style_Southern Italy Primitivo    0.113676
+                    wine_style_Southern Italy Red    0.045023
+                        wine_style_Italian Barolo    0.040775
+                    wine_style_Italian Barbaresco    0.032852
+wine_style_French Middle Loire Cabernet Franc Red    0.030163
+                                   average_rating    0.026816
+                                   country_France    0.025677
+                                    country_Italy    0.024005
+             wine_style_Northern Italy Pinot Noir    0.022961
+                      wine_style_Italian Brunello    0.021455
+                          wine_style_Burgundy Red    0.020985
+                           wine_style_Spanish Red    0.020918
+              wine_style_Languedoc-Roussillon Red    0.019198
+wine_style_Southern Rhône Châteauneuf-du-Pape Red    0.018963
+
+
+ANÀLISI INTERPRETATIVA DEL MODEL LINEAL
+----------------------------------------------------------------------
+Intercept: 35.0814
+
+Top 10 coeficients:
+                                          feature  coefficient
+              wine_style_Southern Italy Primitivo   -18.851645
+                    wine_style_Italian Barbaresco    10.431199
+                        wine_style_Italian Barolo     9.935032
+wine_style_French Middle Loire Cabernet Franc Red     9.853347
+             wine_style_Northern Italy Pinot Noir     9.255021
+                          wine_style_Burgundy Red     9.130097
+                    wine_style_Southern Italy Red    -8.359199
+         wine_style_Languedoc-Roussillon Grenache    -7.989713
+                                   average_rating     6.972802
+                    wine_style_Spanish Monastrell    -6.972456
+
+VIF:
+       variable      VIF
+        vintage 1.002084
+ average_rating 1.140958
+    num_ratings 1.004227
+alcohol_content 1.138894
+
+Estadístics dels residuals:
+  mean: 0.5045
+  std: 10.1584
+  skew: 0.1979
+  kurtosis: 0.2266
+  normality_p: 0.0723
+
+
+ANÀLISI D'ERRORS (XGBoost)
+----------------------------------------------------------------------
+             MAE  median_AE    n  preu_mitja  MAPE_pct
+quartile                                              
+Q1 (baix)   7.13       5.88  148       17.68      40.3
+Q2          5.98       4.67  147       29.45      20.3
+Q3          5.11       4.13  147       38.99      13.1
+Q4 (alt)   10.18       9.26  147       51.02      20.0
+
+
+MODEL NO SUPERVISAT — K-MEANS
+----------------------------------------------------------------------
+Millor k: 2
+
+Coeficients de silueta:
+  k=2: 0.1960
+  k=3: 0.1763
+  k=4: 0.1807
+  k=5: 0.1774
+  k=6: 0.1720
+  k=7: 0.1671
+
+Perfil dels clústers:
+         price_eur  average_rating  num_ratings  alcohol_content  wine_age
+cluster                                                                   
+0            40.94            4.21      5275.79            14.39      6.49
+1            25.91            4.03      8913.80            13.74      5.32
+
+Mida dels clústers:
+0    1476
+1    1469
+
+
+CONTRAST D'HIPÒTESI
+----------------------------------------------------------------------
+
+test1:
+  type: Kruskal-Wallis
+  stat: 1.0779e+02
+  pvalue: 3.9279e-24
+  reject_h0: True
+  means: {'Spain': 30.667953667953668, 'France': 35.58551282051282, 'Italy': 35.65885021097046}
+
+test2:
+  pearson_r: 3.7543e-01
+  pearson_p: 3.1834e-99
+  spearman_r: 3.6694e-01
+  spearman_p: 1.5299e-94
+  reject_h0: True
+
+test3:
+  type: Mann-Whitney U
+  stat: 9.5909e+05
+  pvalue: 5.9694e-08
+  reject_h0: True
+  median_popular: 3.1500e+01
+  median_less_popular: 3.5000e+01
