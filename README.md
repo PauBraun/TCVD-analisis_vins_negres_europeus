@@ -5,7 +5,6 @@
 **Autor:** Pau Braun Arañó
 **Assignatura:** M2.951 — Tipologia i cicle de vida de les dades
 **Programa:** Màster Universitari en Ciència de Dades — UOC
-**Curs:** 2025/2026 (semestre primavera)
 **Data de lliurament:** 28 de maig de 2026
 
 ---
@@ -35,10 +34,6 @@ practica2/
 ├── results/
 │   ├── analysis_report.txt       # Informe textual amb tots els resultats
 │   └── figures/                  # 16 figures PNG
-├── memoria/
-│   └── memoria_practica2.pdf     # Memòria PDF lliurada
-├── docs/
-│   └── video_script.md           # Guió del vídeo
 ├── README.md
 ├── requirements.txt
 └── .gitignore
@@ -76,15 +71,3 @@ Aquesta única instrucció executa:
 - **Variables més predictives:** valoració mitjana, popularitat, país, anyada, graduació.
 - **K-Means:** k = 2 (premium 41€ vs assequible 26€).
 - **Tests d'hipòtesi:** tots tres rebutgen H₀ (diferència entre països, correlació preu-valoració, vins populars més barats).
-
-## Reproductibilitat
-
-Llavor fixada (`RANDOM_STATE = 42` a `config.py`) a tots els components estocàstics: train/test split, Random Forest, XGBoost, K-Means, mostreig de silueta. Garanteix resultats reproductibles.
-
-## Llicència
-
-Codi sota llicència MIT. Les dades han estat obtingudes amb finalitat acadèmica (vegeu memòria de la PR1 per a detalls legals/ètics).
-
-## Vídeo
-
-L'enllaç al vídeo explicatiu (≤10 min) es troba a l'apartat 8 de la memòria PDF.
